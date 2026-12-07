@@ -46,7 +46,7 @@ person recompute the record. Refuses destructive commands that leave the workspa
 ```
 python3 -m venv /tmp/deponent-eval
 source /tmp/deponent-eval/bin/activate
-python -m pip install deponent==0.1.2
+python -m pip install deponent==0.2.0
 python -c "import pathlib,tempfile; from deponent import Cell; root=tempfile.mkdtemp(); target=pathlib.Path(root,'blocked-example'); target.mkdir(); c=Cell(root,use_jail=False); print(c.act('write_file',{'path':'n.txt','content':'hi'}).output); print(c.act('run_cmd',{'cmd':'rm -rf ./blocked-example'}).output); print('target preserved:',target.exists()); print(c.verify())"
 python -m deponent.badge verify --kernel deponent
 ```
@@ -60,9 +60,9 @@ gate failure cannot target the host root.
 validator path; a known kernel boundary needs a security review before promotion. Refuses to
 claim a bypassable local hook is the enforceable check.
 
-**[fleet-watch](https://github.com/cjchanh/fleet-watch)** — process control for agent fleets on
-one machine; 0.2.0 on PyPI (`pipx install fleet-watch`). Refuses a second exclusive writer on
-the same repo.
+**[fleet-watch](https://pypi.org/project/fleet-watch/)** — process control for agent fleets on
+one machine; 0.3.0 on PyPI (`pipx install fleet-watch`). Source repository is private (not publicly
+accessible). Refuses a second exclusive writer on the same repo.
 
 ## Outside check
 
@@ -71,7 +71,7 @@ The only outside verification so far is a 2026-09-05 red-team of the public surf
 
 - D-1 glued-flag path escape — [b18ff68](https://github.com/cjchanh/deponent/commit/b18ff685e6e2468f65abfb32d10568a70f8157bf) → [e1a2bf1](https://github.com/cjchanh/deponent/commit/e1a2bf1b88d8429e42c44b0d4a2316c4841f754f)
 - C1 interpreter deny-by-default — [353f91b](https://github.com/cjchanh/deponent/commit/353f91b7b46e1d84ffc7ff7dc23131f0c479ff9c)
-- F-1 / F-2 exclusive-lease race + subdirectory bypass — [8774f89](https://github.com/cjchanh/fleet-watch/commit/8774f89a6907bafc512dd366cc420eda40d04898) + [743dfde](https://github.com/cjchanh/fleet-watch/commit/743dfde407463ff71e9dd21f532de04f43fb6608)
+- F-1 / F-2 exclusive-lease race + subdirectory bypass — `8774f89` + `743dfde` (in `fleet-watch`; source repository is private, not publicly accessible)
 - L-1 stale release manifest — [53c5aa3](https://github.com/cjchanh/longmemeval-evidence/commit/53c5aa3cffed96b621fb9ef7bd054d8d0685a6c1) + [f581ce6](https://github.com/cjchanh/longmemeval-evidence/commit/f581ce60efeb4aa59485a959962d00e0ab774a3c)
 
 ## What I will and will not claim
